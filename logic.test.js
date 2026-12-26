@@ -22,7 +22,7 @@ test('барбершоп: услуга не пересекает занятое,
 
 test('ремонт: смета считается и отвергает недопустимое', () => {
   const base = { type: 'capital', area: 54, baths: 1, old: false, extras: [] }
-  assert.deepEqual(estimate(base), { work: 940000, stuff: 580000, low: 1410000, high: 1620000, weeks: 11 })
+  assert.deepEqual(estimate(base), { work: 2880000, stuff: 1970000, low: 4510000, high: 5190000, weeks: 11 })
   assert.ok(estimate({ ...base, old: true }).low > estimate(base).low)
   assert.ok(estimate({ ...base, extras: ['warm'] }).low > estimate(base).low)
   assert.throws(() => estimate({ ...base, area: NaN }), RangeError)

@@ -1,10 +1,10 @@
 import { slots, demoBusy, hhmm } from './slots.js'
 const $ = id => document.getElementById(id)
 const SERVICES = [
-  { id: 'cut', name: 'Стрижка', min: 60, price: 1800 },
-  { id: 'beard', name: 'Борода', min: 30, price: 1000 },
-  { id: 'both', name: 'Стрижка и борода', min: 90, price: 2500 },
-  { id: 'kid', name: 'Детская, до 12 лет', min: 30, price: 1200 },
+  { id: 'cut', name: 'Стрижка', min: 60, price: 7000 },
+  { id: 'beard', name: 'Борода', min: 30, price: 4000 },
+  { id: 'both', name: 'Стрижка и борода', min: 90, price: 10000 },
+  { id: 'kid', name: 'Детская, до 12 лет', min: 30, price: 5000 },
 ]
 // hair, beard: контуры для портрета
 const MASTERS = [
@@ -42,7 +42,7 @@ const opt = (key, id, html) => `<button type="button" class="opt" data-key="${ke
 function draw() {
   const list = free()
   if (!list.some(s => s.t === pick.t && s.free)) pick.t = null
-  $('services').innerHTML = SERVICES.map(s => opt('service', s.id, `<span>${s.name}</span><span>${s.min} мин</span><b>${s.price.toLocaleString('ru-RU')} ₽</b>`)).join('')
+  $('services').innerHTML = SERVICES.map(s => opt('service', s.id, `<span>${s.name}</span><span>${s.min} мин</span><b>${s.price.toLocaleString('ru-RU')} ₸</b>`)).join('')
   $('masters').innerHTML = MASTERS.map(m => opt('master', m.id, `${face(m)}<b>${m.name}</b><small>${m.about}</small>`)).join('')
   $('days').innerHTML = week().map((d, i) => { const x = dateOf(d); return opt('day', d, `${i ? x.toLocaleDateString('ru-RU', { weekday: 'short' }) : 'сегодня'}<b>${x.getDate()}</b>`) }).join('')
   $('comb').innerHTML = list.map(s => `<button type="button" data-key="t" data-id="${s.t}" aria-pressed="${s.t === pick.t}" ${s.free ? '' : 'disabled'} aria-label="${hhmm(s.t)}${s.free ? '' : ', занято'}">${hhmm(s.t)}</button>`).join('')

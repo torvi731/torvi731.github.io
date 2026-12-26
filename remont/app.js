@@ -1,7 +1,7 @@
 import { TYPES, EXTRAS, estimate } from './price.js'
 const $ = id => document.getElementById(id)
-const mln = n => (n / 1e6).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-const rub = n => n.toLocaleString('ru-RU') + ' ₽'
+const mln = n => (n / 1e6).toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const tenge = n => n.toLocaleString('ru-RU') + ' ₸'
 const plural = (n, one, few, many) => { const a = n % 100, b = n % 10; return `${n} ${a > 10 && a < 15 ? many : b === 1 ? one : b > 1 && b < 5 ? few : many}` }
 const weeksText = n => plural(n, 'неделя', 'недели', 'недель')
 
@@ -22,8 +22,8 @@ function draw() {
   const type = f.get('type'), area = +$('area').value
   const r = estimate({ type, area, baths: +f.get('baths'), old: !!f.get('old'), extras: f.getAll('extras') })
   $('area-out').textContent = `${area} м²`
-  $('sum').textContent = `${mln(r.low)}–${mln(r.high)} млн ₽`
-  $('work').textContent = rub(r.work); $('stuff').textContent = rub(r.stuff)
+  $('sum').textContent = `${mln(r.low)}–${mln(r.high)}\u00a0млн\u00a0₸`
+  $('work').textContent = tenge(r.work); $('stuff').textContent = tenge(r.stuff)
   $('weeks').textContent = 'около ' + plural(r.weeks, 'недели', 'недель', 'недель')
   $('bar').style.width = `${r.work / (r.work + r.stuff) * 100}%`
   $('attached').textContent = `${TYPES[type].name}, ${area} м², ${$('sum').textContent}`
