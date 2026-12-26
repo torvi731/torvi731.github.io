@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Полдень — кофейня с предзаказом</title>
+<meta name="description" content="Демонстрационный сайт кофейни: меню с фильтром, корзина и предзаказ ко времени.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Полдень — кофейня с предзаказом">
+<meta property="og:description" content="Демонстрационный сайт кофейни: меню с фильтром, корзина и предзаказ ко времени.">
+<meta property="og:url" content="https://torvi731.github.io/coffee/">
+<meta property="og:image" content="https://torvi731.github.io/shots/coffee.jpg">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#main">Полдень</a>
+  <nav aria-label="Разделы"><a href="#menu">Меню</a><a href="#visit">Где мы</a></nav>
+  <button id="open-cart" type="button">Корзина <span id="count" aria-live="polite">0</span></button>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="say">
+    <h1>Кофе к&nbsp;той минуте, когда вы войдёте</h1>
+    <p>Соберите заказ сейчас и выберите время. Чашка будет ждать на стойке, без очереди.</p>
+    <a class="btn" href="#menu">Собрать заказ</a>
+  </div>
+  <svg class="sun" viewBox="0 0 640 640" aria-hidden="true">
+    <defs>
+      <linearGradient id="cof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a3a1c"/><stop offset="1" stop-color="#4a1712"/></linearGradient>
+      <linearGradient id="sau" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6ea"/><stop offset="1" stop-color="#ffd0b0"/></linearGradient>
+    </defs>
+    <g id="rays" fill="#ffc531"></g>
+    <path d="M150 455 480 125 640 285V640H335z" fill="#a82a14"/>
+    <circle cx="315" cy="290" r="234" fill="url(#sau)"/>
+    <circle cx="315" cy="290" r="196" fill="none" stroke="#ffb58d" stroke-width="5"/>
+    <path d="M205 400 425 180 520 275A208 208 0 0 1 300 497z" fill="#f2a27a"/>
+    <rect x="420" y="258" width="112" height="64" rx="32" fill="#fff"/><rect x="430" y="276" width="78" height="28" rx="14" fill="#f2a27a"/>
+    <circle cx="315" cy="290" r="156" fill="#fff"/>
+    <path d="M315 446A156 156 0 0 0 425 180L415 190A142 142 0 0 1 215 390L205 400A156 156 0 0 0 315 446z" fill="#ffd9c2"/>
+    <circle cx="315" cy="290" r="136" fill="url(#cof)"/>
+    <path d="M192 232A136 136 0 0 1 438 232 150 150 0 0 0 192 232z" fill="#32100f"/>
+    <g fill="none" stroke="#ffe0b8" stroke-linecap="round"><path d="M315 380V222" stroke-width="7"/><path d="M315 356c-62-8-86-46-82-78 34 2 70 24 82 58 12-34 48-56 82-58 4 32-20 70-82 78M315 306c-44-6-62-34-58-60 28 2 48 18 58 42 10-24 30-40 58-42 4 26-14 54-58 60M315 258c-24-10-28-32 0-54 28 22 24 44 0 54" stroke-width="11"/></g>
+  </svg>
+</section>
+<section id="menu" class="menu">
+  <div class="menu-head">
+    <h2>Меню</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Фильтр меню"></div>
+  </div>
+  <p class="hint">Рисунок показывает, что в стакане: <i class="k esp"></i>эспрессо, <i class="k milk"></i>молоко, <i class="k foam"></i>пена, <i class="k water"></i>вода или тоник.</p>
+  <ul id="items" class="items"></ul>
+</section>
+<section id="visit" class="visit">
+  <div><h2>Заходите</h2><p>Двор за старым кинотеатром, вход под жёлтой маркизой.</p></div>
+  <dl><div><dt>Будни</dt><dd>8:00–21:00</dd></div><div><dt>Выходные</dt><dd>9:00–22:00</dd></div><div><dt>Предзаказ</dt><dd>от 15 минут</dd></div></dl>
+</section>
+</main>
+<footer>Демонстрационный проект: кофейня вымышленная, заказы никуда не отправляются. <a href="../">Другие работы</a></footer>
+
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="cart-head"><h2 id="cart-title">Ваш заказ</h2><button type="button" id="close-cart" aria-label="Закрыть корзину">✕</button></div>
+  <ul id="lines"></ul>
+  <p id="empty">Пока пусто. Начните, например, с капучино.</p>
+  <form id="order" novalidate>
+    <p class="total"><span>Итого</span><b id="total"></b></p>
+    <label>Имя<input id="name" name="name" autocomplete="given-name" maxlength="40" required></label>
+    <label>Заберу<select id="when" name="when"></select></label>
+    <p id="err" role="alert"></p>
+    <button class="btn" type="submit">Заказать</button>
+  </form>
+  <div id="done" hidden tabindex="-1"></div>
+</dialog>
+</body>
+</html>

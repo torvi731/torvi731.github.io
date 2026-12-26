@@ -1,0 +1,10 @@
+@font-face{font-family:'Unbounded';font-weight:200 900;font-display:swap;src:url(unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+2030-203A,U+2212}
+@font-face{font-family:'Unbounded';font-weight:200 900;font-display:swap;src:url(unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:100 900;font-display:swap;src:url(onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+2030-203A,U+2212}
+@font-face{font-family:'Onest';font-weight:100 900;font-display:swap;src:url(onest-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(golos-text-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+2030-203A,U+2212}
+@font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(golos-text-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Geologica';font-weight:100 900;font-display:swap;src:url(geologica-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+2030-203A,U+2212}
+@font-face{font-family:'Geologica';font-weight:100 900;font-display:swap;src:url(geologica-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Dela Gothic One';font-weight:400;font-display:swap;src:url(dela-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+2030-203A,U+2212}
+@font-face{font-family:'Dela Gothic One';font-weight:400;font-display:swap;src:url(dela-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}

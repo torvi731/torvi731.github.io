@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Пробор — барбершоп с онлайн-записью</title>
+<meta name="description" content="Демонстрационный сайт барбершопа: выбор услуги, мастера, дня и свободного времени.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Пробор — барбершоп с онлайн-записью">
+<meta property="og:description" content="Демонстрационный сайт барбершопа: выбор услуги, мастера, дня и свободного времени.">
+<meta property="og:url" content="https://torvi731.github.io/barber/">
+<meta property="og:image" content="https://torvi731.github.io/shots/barber.jpg">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<section class="hero">
+  <header><a class="logo" href="./">Пробор</a><a class="phone" href="tel:+70005550142">+7 000 555-01-42</a></header>
+  <div class="say">
+    <h1>Стрижём ровно в&nbsp;назначенное время</h1>
+    <p>Выберите свободный зубец расчёски, это и есть ваше время. Звонить не нужно.</p>
+    <a class="btn" href="#book">Записаться</a>
+  </div>
+  <svg class="pole" viewBox="0 0 300 760" aria-hidden="true">
+    <defs>
+      <clipPath id="tube"><rect x="70" y="150" width="160" height="460"/></clipPath>
+      <linearGradient id="steel"><stop stop-color="#8fa3d8"/><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#7d8fc4"/></linearGradient>
+      <linearGradient id="glass"><stop stop-color="#0a1a66" stop-opacity=".45"/><stop offset=".28" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0a1a66" stop-opacity=".55"/></linearGradient>
+    </defs>
+    <path d="M230 90 300 160V760H130L70 690z" fill="#1229a8"/>
+    <circle cx="150" cy="70" r="56" fill="url(#steel)"/>
+    <rect x="52" y="112" width="196" height="40" rx="8" fill="url(#steel)"/>
+    <g clip-path="url(#tube)"><rect x="70" y="150" width="160" height="460" fill="#fff"/><g id="stripes"></g></g>
+    <rect x="70" y="150" width="160" height="460" fill="url(#glass)"/>
+    <rect x="52" y="608" width="196" height="40" rx="8" fill="url(#steel)"/>
+    <path d="M70 648h160l-22 60H92z" fill="url(#steel)"/>
+  </svg>
+</section>
+
+<form id="book" class="book" novalidate>
+  <div><h2>Запись</h2><p>Это демо, настоящий телефон вводить не нужно.</p></div>
+  <div class="pick">
+    <fieldset><legend>Услуга</legend><div id="services" class="services"></div></fieldset>
+    <fieldset><legend>Мастер</legend><div id="masters" class="masters"></div></fieldset>
+  </div>
+  <fieldset><legend>День</legend><div id="days" class="days"></div></fieldset>
+  <fieldset><legend>Время</legend><div id="comb" class="comb"></div><p id="none" hidden>На этот день времени для услуги не осталось. Попробуйте соседний день или другого мастера.</p></fieldset>
+  <div class="finish">
+    <p id="summary" aria-live="polite"></p>
+    <label>Имя<input id="name" autocomplete="given-name" maxlength="40"></label>
+    <label>Телефон<input id="tel" type="tel" autocomplete="tel" maxlength="20" placeholder="+7 000 555-00-00"></label>
+    <button class="btn" type="submit">Записаться</button>
+    <p id="err" role="alert"></p>
+  </div>
+</form>
+
+<section class="mine" id="mine" hidden tabindex="-1"><h2>Ваши записи</h2><p>Это демо: запись хранится только в вашем браузере, мастер её не получит.</p><ul id="list"></ul></section>
+
+<section class="rules">
+  <div><h3>Опоздали?</h3><p>Ждём 10 минут, потом сокращаем услугу, чтобы не задержать следующего.</p></div>
+  <div><h3>Передумали?</h3><p>Отмените запись здесь же, в один клик. Время сразу освободится.</p></div>
+  <div><h3>Не понравилось?</h3><p>Поправим бесплатно в течение недели.</p></div>
+</section>
+</main>
+<footer>Демонстрационный проект: барбершоп вымышленный, запись хранится только в вашем браузере. <a href="../">Другие работы</a></footer>
+</body>
+</html>

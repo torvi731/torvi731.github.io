@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ровно — ремонт квартир с понятной сметой</title>
+<meta name="description" content="Демонстрационный сайт ремонтной компании: калькулятор стоимости и сроков, этапы работ, заявка на замер.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ровно — ремонт квартир с понятной сметой">
+<meta property="og:description" content="Демонстрационный сайт ремонтной компании: калькулятор стоимости и сроков, этапы работ, заявка на замер.">
+<meta property="og:url" content="https://torvi731.github.io/remont/">
+<meta property="og:image" content="https://torvi731.github.io/shots/remont.jpg">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><a class="logo" href="./">Ровно</a><nav aria-label="Разделы"><a href="#calc">Смета</a><a href="#stages">Этапы</a><a href="#lead">Замер</a></nav></header>
+<main>
+<section class="hero">
+  <h1>Ремонт, в&nbsp;котором сошлись стены и&nbsp;смета</h1>
+  <p>Посчитайте цену и срок до звонка. После замера цифры фиксируем в договоре.</p>
+  <svg class="level" viewBox="0 0 1200 230" aria-hidden="true">
+    <defs>
+      <linearGradient id="body" x2="0" y2="1"><stop stop-color="#ffe14a"/><stop offset=".12" stop-color="#ffcf00"/><stop offset=".85" stop-color="#ffcf00"/><stop offset="1" stop-color="#d99e00"/></linearGradient>
+      <linearGradient id="vial" x2="0" y2="1"><stop stop-color="#7fae00"/><stop offset=".25" stop-color="#e6ff66"/><stop offset=".7" stop-color="#b9e600"/><stop offset="1" stop-color="#6d9600"/></linearGradient>
+    </defs>
+    <g class="tilt">
+      <rect x="-60" y="30" width="1320" height="150" fill="url(#body)"/>
+      <rect x="-60" y="30" width="1320" height="9" fill="#fff" opacity=".55"/>
+      <rect x="-60" y="168" width="1320" height="12" fill="#1c1c1f"/>
+      <rect x="80" y="72" width="230" height="66" rx="33" fill="#1c1c1f"/><rect x="92" y="80" width="218" height="58" rx="29" fill="#bfe0f2"/>
+      <rect x="890" y="72" width="230" height="66" rx="33" fill="#1c1c1f"/><rect x="902" y="80" width="218" height="58" rx="29" fill="#bfe0f2"/>
+      <rect x="405" y="48" width="390" height="112" rx="14" fill="#1c1c1f"/>
+      <rect x="425" y="66" width="350" height="76" rx="38" fill="url(#vial)"/>
+      <g class="bubble"><rect x="535" y="74" width="130" height="50" rx="25" fill="#f7ffd0"/><rect x="552" y="80" width="80" height="10" rx="5" fill="#fff"/></g>
+      <path d="M528 62v84M672 62v84" stroke="#1c1c1f" stroke-width="6"/>
+    </g>
+  </svg>
+</section>
+
+<section id="calc" class="calc">
+  <form id="form">
+    <h2>Смета за минуту</h2>
+    <fieldset><legend>Какой ремонт</legend><div id="types" class="types"></div></fieldset>
+    <label class="range" for="area"><span>Площадь</span><output id="area-out"></output></label>
+    <input type="range" id="area" min="20" max="160" step="1" value="54">
+    <div class="two">
+      <fieldset><legend>Санузлов</legend><div class="seg"><label><input type="radio" name="baths" value="1" checked><span>1</span></label><label><input type="radio" name="baths" value="2"><span>2</span></label><label><input type="radio" name="baths" value="3"><span>3</span></label></div></fieldset>
+      <fieldset><legend>Дом</legend><div class="seg"><label><input type="radio" name="old" value="" checked><span>Новостройка</span></label><label><input type="radio" name="old" value="1"><span>Вторичка</span></label></div></fieldset>
+    </div>
+    <fieldset><legend>Добавить</legend><div id="extras" class="extras"></div></fieldset>
+  </form>
+  <div class="result" aria-live="polite">
+    <p>Под ключ</p>
+    <p class="sum" id="sum"></p>
+    <div class="split" aria-hidden="true"><i id="bar"></i></div>
+    <dl><div><dt>Работа</dt><dd id="work"></dd></div><div><dt>Материалы</dt><dd id="stuff"></dd></div><div><dt>Срок</dt><dd id="weeks"></dd></div></dl>
+    <a class="btn" href="#lead">Вызвать замерщика</a>
+    <small>Цены условные, для демонстрации калькулятора.</small>
+  </div>
+</section>
+
+<section id="stages" class="stages">
+  <h2>Что и когда будет происходить</h2>
+  <ol id="plan"></ol>
+</section>
+
+<section id="lead" class="lead">
+  <div><h2>Запишитесь на замер</h2><p>Мастер приедет с лазерным уровнем, проверит стены и трубы и привезёт договор. Ваш расчёт приложим к заявке.</p><p id="attached" class="attached"></p></div>
+  <form id="ask" novalidate>
+    <p>Это демо, настоящий телефон вводить не нужно.</p>
+    <label>Имя<input id="name" autocomplete="given-name" maxlength="40"></label>
+    <label>Телефон<input id="tel" type="tel" autocomplete="tel" maxlength="20" placeholder="+7 000 555-00-00"></label>
+    <p id="err" role="alert"></p>
+    <button class="btn" type="submit">Жду звонка</button>
+  </form>
+  <p id="done" class="done" hidden tabindex="-1"></p>
+</section>
+</main>
+<footer>Демонстрационный проект: компания вымышленная, заявки никуда не отправляются. <a href="../">Другие работы</a></footer>
+</body>
+</html>
